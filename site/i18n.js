@@ -20,7 +20,7 @@ const I18N = {
   "hero.book":      { ru: "Записаться на приём", en: "Book an appointment", ar: "احجز موعداً" },
   "hero.prices":    { ru: "Смотреть цены", en: "See prices", ar: "عرض الأسعار" },
   "hero.stat1":     { ru: "рейтинг в 2ГИС", en: "rating on 2GIS", ar: "التقييم على 2GIS" },
-  "hero.stat2":     { ru: "отзывов на 2ГИС", en: "reviews on 2GIS", ar: "تقييمات على 2GIS" },
+  "hero.stat2":     { ru: "отзыв: 78 в 2ГИС и 83 в Яндексе", en: "reviews: 78 on 2GIS & 83 on Yandex", ar: "تقييماً: ٧٨ على 2GIS و٨٣ على ياندكس" },
   "hero.stat3":     { ru: "год выдачи лицензии", en: "license issued", ar: "سنة إصدار الترخيص" },
 
   /* — девиз — */
@@ -42,7 +42,7 @@ const I18N = {
   "ster.note":      { ru: "Одноразовое — перчатки, маски, слюноотсосы, стаканы, салфетки — используется один раз и утилизируется.", en: "Single-use items — gloves, masks, saliva ejectors, cups, napkins — are used once and discarded.", ar: "المستلزمات أحادية الاستخدام — القفازات والكمامات وشافطات اللعاب والأكواب والمناديل — تُستخدم مرة واحدة ثم يتم التخلص منها." },
   /* ── Как добраться ── */
   "about.f5":       { ru: "принимаем в Перми", en: "seeing patients in Perm", ar: "نستقبل المرضى في بيرم" },
-  "about.f5.u":     { ru: "года", en: "years", ar: "سنوات" },
+  "about.f5.u":     { ru: "лет", en: "years", ar: "سنوات" },
   /* ── Фотополосы разделов ── */
   "band.priem.h":   { ru: "Осмотр — с объяснением каждого этапа", en: "An examination with every step explained", ar: "فحص مع شرح كل مرحلة" },
   "band.priem.p":   { ru: "Врач показывает состояние зубов и согласовывает план и смету до начала лечения.", en: "The dentist explains the findings and agrees the plan and quote before treatment begins.", ar: "يشرح الطبيب الحالة ويتفق معك على الخطة والتقدير قبل بدء العلاج." },
@@ -174,9 +174,10 @@ const I18N = {
 
   /* — отзывы — */
   "rev.tag":        { ru: "Отзывы", en: "Reviews", ar: "التقييمات" },
-  "rev.title":      { ru: "5,0 из 5 — говорят пациенты", en: "5.0 out of 5 — patients say", ar: "٥٫٠ من ٥ — يقول المرضى" },
-  "rev.sub":        { ru: "Оценки на независимой площадке 2ГИС (информационные выдержки; мнение авторов субъективно и не является гарантией результата лечения).", en: "Ratings on independent platform 2GIS (informational excerpts; authors' opinions are subjective and not a guarantee of medical outcomes).", ar: "تقييمات على منصة 2GIS المستقلة (مقتطفات إعلامية؛ آراء المؤلفين شخصية ولا تُعد ضماناً لنتيجة العلاج)." },
-  "rev.all":        { ru: "Все отзывы на 2ГИС", en: "All reviews on 2GIS", ar: "جميع التقييمات على 2GIS" },
+  "rev.title":      { ru: "5,0 из 5 — оценки на 2ГИС и Яндекс Картах", en: "5.0 out of 5 — 2GIS & Yandex Maps", ar: "٥٫٠ من ٥ — تقييمات 2GIS وياندكس" },
+  "rev.sub":        { ru: "78 отзывов на 2ГИС и 83 отзыва на Яндекс Картах (информационные выдержки; мнение авторов субъективно и не является гарантией результата лечения).", en: "78 reviews on 2GIS and 83 reviews on Yandex Maps (informational excerpts; authors' opinions are subjective and not a guarantee of medical outcomes).", ar: "٧٨ تقييماً على 2GIS و٨٣ تقييماً على خرائط ياندكس (مقتطفات إعلامية؛ آراء المؤلفين شخصية ولا تُعد ضماناً لنتيجة العلاج)." },
+  "rev.all":        { ru: "Все 78 отзывов на 2ГИС", en: "All 78 reviews on 2GIS", ar: "جميع الـ٧٨ تقييماً على 2GIS" },
+  "rev.yandex":     { ru: "Все 83 отзыва на Яндекс Картах", en: "All 83 reviews on Yandex Maps", ar: "جميع الـ٨٣ تقييماً على ياندكس" },
   "rev.about":      { ru: "о враче:", en: "about:", ar: "عن:" },
   "rev.1.p":        { ru: "«Показали фото зубов, подробно объяснили этапы и заранее согласовали план».", en: "\"They showed photos of my teeth, explained the steps clearly and agreed the plan upfront.\"", ar: "«أروني صور الأسنان وشرحوا المراحل بوضوح واتفقنا على الخطة مسبقاً»." },
   "rev.1.a":        { ru: "Выдержка с 2ГИС", en: "2GIS excerpt", ar: "مقتطف من 2GIS" },
@@ -195,7 +196,7 @@ const I18N = {
   "about.l4":       { ru: "При острой боли подбираем ближайшее свободное время приёма", en: "For acute pain we find the earliest available appointment", ar: "عند الألم الحاد نرتب أقرب موعد متاح" },
   "about.btn":      { ru: "Прийти на консультацию", en: "Come for a consultation", ar: "تعال للاستشارة" },
   "about.f1":       { ru: "рейтинг на 2ГИС", en: "rating on 2GIS", ar: "التقييم على 2GIS" },
-  "about.f2":       { ru: "оценки пациентов", en: "patient ratings", ar: "تقييمات المرضى" },
+  "about.f2":       { ru: "отзыв (2ГИС и Яндекс)", en: "reviews (2GIS & Yandex)", ar: "تقييماً (2GIS وياندكس)" },
   "about.f3":       { ru: "подписчиков ВКонтакте", en: "VK followers", ar: "متابعو VK" },
   "about.f4":       { ru: "работаем с этого года", en: "serving since", ar: "نعمل منذ" },
 

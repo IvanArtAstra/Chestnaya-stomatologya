@@ -62,7 +62,7 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
   "sameAs": ["https://vk.ru/chestom", "https://2gis.ru/perm/firm/70000001054392269"],
   "hasMap": "https://2gis.ru/perm/firm/70000001054392269",
   "areaServed": { "@type": "City", "name": "Пермь" },
-  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "bestRating": "5", "ratingCount": "72", "reviewCount": "59" },
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "bestRating": "5", "ratingCount": "161", "reviewCount": "161" },
   "review": [
     {
       "@type": "Review",
@@ -75,7 +75,7 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
 }
 </script>
 <link rel="stylesheet" href="fonts.css?v=20260926a">
-<link rel="stylesheet" href="styles.css?v=20261216b">
+<link rel="stylesheet" href="styles.css?v=20261216c">
 <link rel="stylesheet" href="effects.css?v=20260924b">
 <link rel="stylesheet" href="cards-fx.css?v=20260923m">
 <link rel="stylesheet" href="polish.css?v=20260923m">
@@ -407,10 +407,10 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
         <figcaption><b data-i18n="tour.s2">Кабинет № 1</b></figcaption>
       </figure>
       <figure class="tour__slide">
-        <img src="tour/cab2-p.jpg" width="1200" height="1600"
-             srcset="tour/cab2-p-sm.jpg 720w, tour/cab2-p.jpg 1200w"
+        <img src="tour/cab2-p.jpg?v=20261216c" width="1200" height="1600"
+             srcset="tour/cab2-p-sm.jpg?v=20261216c 720w, tour/cab2-p.jpg?v=20261216c 1200w"
              sizes="(max-width: 620px) 84vw, (max-width: 1000px) 46vw, 360px"
-             alt="Кабинет № 2 с креслом и стоматологической установкой" loading="lazy" decoding="async">
+             alt="Кабинет № 2 с обновлённой стоматологической установкой и монитором" loading="lazy" decoding="async">
         <figcaption><b data-i18n="tour.s3">Кабинет № 2</b></figcaption>
       </figure>
       <figure class="tour__slide">
@@ -470,7 +470,7 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
     </div>
     <ul class="hero__stats reveal">
       <li><b>5,0<svg class="icon icon--star" aria-hidden="true"><use href="#i-star"/></svg></b><span data-i18n="hero.stat1">рейтинг в 2ГИС</span></li>
-      <li><b data-count="59">0</b><span data-i18n="hero.stat2">отзывов на 2ГИС</span></li>
+      <li><b data-count="161">0</b><span data-i18n="hero.stat2">отзыв: 78 в 2ГИС и 83 в Яндексе</span></li>
       <li><b data-count="2021">2021</b><span data-i18n="hero.stat3">год выдачи лицензии</span></li>
     </ul>
   </div>
@@ -735,8 +735,8 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
 <section class="section reviews" id="reviews" data-chapter="team">
   <div class="section__head reveal">
     <span class="section__tag" data-i18n="rev.tag">Отзывы</span>
-    <h2 data-i18n="rev.title">5,0 из 5 — оценки на 2ГИС</h2>
-    <p data-i18n="rev.sub">Оценки на независимой площадке 2ГИС (информационные выдержки; мнение авторов субъективно и не является гарантией результата лечения).</p>
+    <h2 data-i18n="rev.title">5,0 из 5 — оценки на 2ГИС и Яндекс Картах</h2>
+    <p data-i18n="rev.sub">78 отзывов на 2ГИС и 83 отзыва на Яндекс Картах (информационные выдержки; мнение авторов субъективно и не является гарантией результата лечения).</p>
   </div>
   <div class="reviews__row" id="reviewsRow"><!-- рендерится из app.js -->
     <div class="sk-card" aria-hidden="true"><span class="sk sk--line" style="width:40%"></span><span class="sk sk--line" style="width:95%"></span><span class="sk sk--line" style="width:88%"></span><span class="sk sk--line" style="width:50%"></span></div>
@@ -746,10 +746,14 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
   <div class="reviews__all reveal">
     <a class="btn btn--ghost" href="https://2gis.ru/perm/firm/70000001054392269/tab/reviews" target="_blank" rel="noopener">
       <svg class="icon icon--star"><use href="#i-star"/></svg>
-      <span data-i18n="rev.all">Все отзывы на 2ГИС</span>
+      <span data-i18n="rev.all">Все 78 отзывов на 2ГИС</span>
+    </a>
+    <a class="btn btn--ghost" href="https://yandex.ru/maps/?text=%D0%A7%D0%B5%D1%81%D1%82%D0%BD%D0%B0%D1%8F%20%D1%81%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%20%D0%9F%D0%B5%D1%80%D0%BC%D1%8C%20%D0%A2%D0%B0%D0%BD%D0%BA%D0%B8%D1%81%D1%82%D0%BE%D0%B2%2068" target="_blank" rel="noopener">
+      <svg class="icon icon--star"><use href="#i-star"/></svg>
+      <span data-i18n="rev.yandex">Все 83 отзыва на Яндекс Картах</span>
     </a>
   </div>
-  <p class="reviews__legal">Отзывы размещены с информационной целью, отражают субъективное мнение пациентов на независимой площадке 2ГИС и не являются рекламой или обещанием результата. Имеются противопоказания. Необходима консультация специалиста.</p>
+  <p class="reviews__legal">Отзывы размещены с информационной целью, отражают субъективное мнение пациентов на независимых площадках 2ГИС и Яндекс Карты и не являются рекламой или обещанием результата. Имеются противопоказания. Необходима консультация специалиста.</p>
 </section>
 
 <!-- ══════════ О КЛИНИКЕ ══════════ -->
@@ -763,11 +767,11 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
         <span class="stat__cap" data-i18n="about.f1">рейтинг на 2ГИС</span>
       </li>
       <li class="stat">
-        <b class="stat__num" data-count="72">0</b>
-        <span class="stat__cap" data-i18n="about.f2">оценки пациентов</span>
+        <b class="stat__num" data-count="161">0</b>
+        <span class="stat__cap" data-i18n="about.f2">отзыв (2ГИС и Яндекс)</span>
       </li>
       <li class="stat">
-        <b class="stat__num" data-count="5">0</b><span class="stat__suf" data-i18n="about.f5.u">года</span>
+        <b class="stat__num" data-count="5">0</b><span class="stat__suf" data-i18n="about.f5.u">лет</span>
         <span class="stat__cap" data-i18n="about.f5">принимаем в Перми</span>
       </li>
     </ul>
@@ -1057,8 +1061,8 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
   </div>
 </div>
 
-<script src="i18n.js?v=20261216b"></script>
-<script src="db.js?v=20261216b"></script>
+<script src="i18n.js?v=20261216c"></script>
+<script src="db.js?v=20261216c"></script>
 <script src="auth.js?v=20260923m"></script>
 <script src="md.js?v=20260923m"></script>
 <script src="ux.js?v=20260926a"></script>

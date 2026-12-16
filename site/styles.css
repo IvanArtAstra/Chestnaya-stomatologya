@@ -1205,7 +1205,7 @@ a.doc-card:hover .doc-card__more { color: var(--aqua-soft); transform: translate
   border: 1px solid var(--card-line); background: rgba(var(--acc-rgb), 0.07); transition: 0.22s;
 }
 .review__doc:hover { border-color: var(--aqua); background: rgba(var(--acc-rgb), 0.16); }
-.reviews__all { text-align: center; margin-top: 30px; }
+.reviews__all { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; text-align: center; margin-top: 30px; }
 
 /* ═══════════════ КАРТА ═══════════════ */
 .contacts__map { position: relative; }
