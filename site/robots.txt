@@ -6,4 +6,4 @@ Disallow: /login.html
 Disallow: /_service_template.html
 Disallow: /_services-section.html
 
-Sitemap: https://ivanartastra.github.io/Chestnaya-stomatologya/sitemap.xml
+Sitemap: https://chestnayastomatperm.ru/sitemap.xml
