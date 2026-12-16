@@ -187,6 +187,7 @@
           ${text ? `<p>${esc(text)}</p>` : ""}
           ${(() => { const pr = ChestomDB.promoPrice(db, p); return pr || p.oldPrice ? `<div class="promo-card__price">${p.oldPrice ? `<s>${esc(p.oldPrice)}</s>` : ""}${pr ? `<b>${esc(pr)}</b>` : ""}</div>` : ""; })()}
           <button class="btn btn--light btn--sm" data-open-booking data-service="${esc("Акция: " + p.title)}">${esc(t("promo.book"))}</button>
+          <small class="promo-card__legal">${esc(t("fn.med"))}</small>
         </article>`;
       }).join("");
     }
@@ -225,6 +226,7 @@
           <p class="rail__text">${esc(b.text || "")}</p>
           ${price ? `<b class="rail__price">${esc(price)}</b>` : ""}
           ${b.url ? `<a class="btn btn--primary btn--sm" href="${esc(b.url)}">${esc(b.cta || "Подробнее")}</a>` : ""}
+          <small class="rail__legal">Имеются противопоказания. Необходима консультация специалиста.</small>
         </div>`;
       $(".rail__close", host).addEventListener("click", () => {
         host.hidden = true;
@@ -558,7 +560,7 @@
     addEventListener("keydown", (e) => { if (e.key === "Escape" && !docModal.hidden) closeDocModal(); });
   }
 
-  /* ══════════ Формы (демо; на проде → API/Telegram-бот) ══════════ */
+  /* ══════════ Формы (демо; на проде → российский сервер / МИС) ══════════ */
   const bindForm = (form) => {
     form.addEventListener("submit", (e) => {
       e.preventDefault();

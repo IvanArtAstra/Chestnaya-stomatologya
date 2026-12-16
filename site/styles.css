@@ -1044,6 +1044,22 @@ html.reveal-armed .stagger.is-in > * { animation: none; }
 .footer__legal-links a { color: var(--aqua-soft); text-decoration: underline; text-underline-offset: 3px; }
 :root[data-theme="light"] .footer__legal-links a { color: var(--aqua); }
 .footer__legal-note { margin-top: 14px; opacity: 0.9; }
+.promo-card__legal, .rail__legal {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  opacity: 0.82;
+  color: inherit;
+}
+.reviews__legal {
+  max-width: 780px;
+  margin: 14px auto 0;
+  text-align: center;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--ink-dim);
+}
 .footer__docs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

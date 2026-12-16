@@ -463,7 +463,7 @@
   });
 
   /* Отправка — демо, как и у остальных форм сайта: на проде здесь
-     будет запрос к API или Telegram-боту. */
+     будет запрос к российскому серверу клиники или МИС. */
   leadForm.addEventListener("change", (e) => {
     if (e.target.name === "pd_consent" && e.target.checked) leadForm.querySelector("#tmConsentErr").hidden = true;
   });
