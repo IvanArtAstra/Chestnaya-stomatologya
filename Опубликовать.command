@@ -1,20 +1,18 @@
 #!/bin/bash
 # ═══ Честная стоматология: публикация изменений на GitHub Pages ═══
+# После пуша в main сайт автоматически публикуется через GitHub Actions.
 cd "$(dirname "$0")" || exit 1
 
 echo "── Публикация сайта ──"
 git add -A
 if git diff --cached --quiet; then
-  echo "Изменений нет — публикую текущую версию."
+  echo "Новых изменений нет — отправляю актуальную ветку main."
 else
   git commit -m "content: обновление сайта $(date '+%d.%m.%Y %H:%M')"
 fi
 
-git subtree split --prefix site -b gh-pages --rejoin 2>/dev/null || git subtree split --prefix site -b gh-pages
-git push origin main
-git push -f origin gh-pages
-git branch -D gh-pages 2>/dev/null
+git push origin main || exit 1
 
 echo ""
-echo "✓ Готово! Через 1–2 минуты изменения появятся на:"
+echo "✓ Отправлено в main! GitHub Actions автоматически обновит сайт за 1–2 минуты:"
 echo "  https://ivanartastra.github.io/Chestnaya-stomatologya/"
