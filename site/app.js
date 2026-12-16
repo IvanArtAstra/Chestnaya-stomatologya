@@ -528,6 +528,36 @@
   });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
 
+  /* ══════════ Просмотр копий документов лицензии ══════════ */
+  const docModal = $("#docModal");
+  const docModalImg = $("#docModalImg");
+  const docModalTitle = $("#docModalTitle");
+  const docModalOrig = $("#docModalOrig");
+  if (docModal && docModalImg) {
+    const openDocModal = (href, title, alt) => {
+      docModalImg.src = href;
+      docModalImg.alt = alt || title || "Документ лицензии";
+      if (docModalTitle) docModalTitle.textContent = title || "Документ лицензии";
+      if (docModalOrig) docModalOrig.href = href;
+      docModal.hidden = false;
+      document.body.style.overflow = "hidden";
+    };
+    const closeDocModal = () => {
+      docModal.hidden = true;
+      document.body.style.overflow = "";
+    };
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest("[data-doc-view]");
+      if (link && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+        e.preventDefault();
+        const img = link.querySelector("img");
+        openDocModal(link.getAttribute("href"), link.dataset.docTitle, img?.alt);
+      }
+      if (e.target.closest("[data-close-doc]")) closeDocModal();
+    });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && !docModal.hidden) closeDocModal(); });
+  }
+
   /* ══════════ Формы (демо; на проде → API/Telegram-бот) ══════════ */
   const bindForm = (form) => {
     form.addEventListener("submit", (e) => {
