@@ -81,6 +81,7 @@
       feed.innerHTML = `<p class="news__empty">${(I18N["news.empty"] || {})[lang] || ""}</p>`;
       return;
     }
+    const postLegal = (I18N["post.legal"] || {})[lang] || "Материал носит информационный характер и не заменяет очную консультацию врача. Имеются противопоказания. Необходима консультация специалиста.";
     feed.innerHTML = items.map((n, idx) => {
       const initials = n.author.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
       return `<article class="post reveal is-in${idx === 0 ? " post--featured" : ""}">
@@ -92,6 +93,7 @@
         ${n.image ? `<img class="post__img" src="${esc(n.image)}" alt="" loading="lazy" decoding="async">` : ""}
         <h3>${MD.inlineHtml(n.title)}</h3>
         <div class="post__body">${MD.toHtml(n.text)}</div>
+        <footer class="post__legal">${esc(postLegal)}</footer>
       </article>`;
     }).join("");
   }

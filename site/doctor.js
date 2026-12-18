@@ -88,6 +88,7 @@
         ${n.image ? `<img class="post__img" src="${esc(n.image)}" alt="" loading="lazy" decoding="async">` : ""}
         <h3>${MD.inlineHtml(n.title)}</h3>
         <div class="post__body">${MD.toHtml(n.text)}</div>
+        <footer class="post__legal">Материал носит информационный характер и не заменяет очную консультацию врача. Имеются противопоказания. Необходима консультация специалиста.</footer>
       </article>`).join("")
     : `<p class="dpage__empty">Публикаций пока нет. Новые записи появятся в <a href="index.html#news" style="color:var(--aqua-soft);text-decoration:underline">ленте клиники</a>.</p>`;
 

@@ -75,7 +75,7 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
 }
 </script>
 <link rel="stylesheet" href="fonts.css?v=20260926a">
-<link rel="stylesheet" href="styles.css?v=20261216c">
+<link rel="stylesheet" href="styles.css?v=20261218a">
 <link rel="stylesheet" href="effects.css?v=20260924b">
 <link rel="stylesheet" href="cards-fx.css?v=20260923m">
 <link rel="stylesheet" href="polish.css?v=20260923m">
@@ -717,7 +717,7 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
   <div class="section__head reveal">
     <span class="section__tag" data-i18n="news.tag">Новости и блог</span>
     <h2 data-i18n="news.title">Лента клиники</h2>
-    <p data-i18n="news.sub">Врачи рассказывают о работе, а клиника — о новостях и акциях. Посты добавляются через админ-панель.</p>
+    <p data-i18n="news.sub">Информационные материалы клиники и заметки врачей о профилактике, уходе за полостью рта и режиме работы.</p>
   </div>
   <div class="news__feed" id="newsFeed"><!-- рендерится из app.js -->
     <div class="sk-card" aria-hidden="true"><span class="sk sk--ava"></span><span class="sk sk--line" style="width:55%"></span><span class="sk sk--line" style="width:90%"></span><span class="sk sk--line" style="width:75%"></span></div>
@@ -729,6 +729,7 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
       <span data-i18n="news.vk">Мы ВКонтакте — 438 подписчиков</span>
     </a>
   </div>
+  <p class="news__legal" data-i18n="news.legal">Материалы раздела носят информационно-просветительский характер, не являются рекламой или публичной офертой и не заменяют очную консультацию врача. Имеются противопоказания. Необходима консультация специалиста.</p>
 </section>
 
 <!-- ══════════ ОТЗЫВЫ ══════════ -->
@@ -982,20 +983,28 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
       <p><b>Стандарты и клинические рекомендации (ПП РФ от 30.05.2026 № 659).</b> Медицинская помощь оказывается в соответствии со стандартами медицинской помощи и клиническими рекомендациями, размещёнными на <a href="https://pravo.gov.ru" target="_blank" rel="noopener">Официальном интернет-портале правовой информации (pravo.gov.ru)</a> и в <a href="https://cr.minzdrav.gov.ru" target="_blank" rel="noopener">Рубрикаторе клинических рекомендаций Минздрава России (cr.minzdrav.gov.ru)</a>.</p>
       <p><b>Контроль и надзор.</b> Министерство здравоохранения Пермского края — 614006, г. Пермь, ул. Ленина, д. 51, тел.: <a href="tel:+73422177900">+7 (342) 217-79-00</a>, info@minzdrav.permkrai.ru. Территориальный орган Росздравнадзора по Пермскому краю — 614068, г. Пермь, ул. Петропавловская, д. 111, тел.: <a href="tel:+73422370157">+7 (342) 237-01-57</a>, info@reg59.roszdravnadzor.gov.ru. Управление Роспотребнадзора по Пермскому краю — 614016, г. Пермь, ул. Куйбышева, д. 50, тел.: <a href="tel:+73422393563">+7 (342) 239-35-63</a>, urpn@59.rospotrebnadzor.ru.</p>
     </div>
-    <div class="footer__docs" aria-label="Копии документов лицензии">
-      <a class="footer__doc" href="docs/license-extract-1.jpg" target="_blank" rel="noopener" data-doc-view data-doc-title="Выписка из реестра лицензий (стр. 1) · № Л041-01167-59/00383596">
-        <span class="footer__doc-thumb"><img src="docs/license-extract-1-sm.jpg" width="480" height="678" alt="Выписка из реестра лицензий от 09.11.2026, страница 1 — реквизиты ООО «ЧЕСТНАЯ СТОМАТОЛОГИЯ» и номер Л041-01167-59/00383596" loading="lazy" decoding="async"></span>
-        <span class="footer__doc-meta"><b>Выписка из реестра лицензий · стр. 1</b><span>№ Л041-01167-59/00383596 · 09.11.2026</span></span>
-      </a>
-      <a class="footer__doc" href="docs/license-extract-2.jpg" target="_blank" rel="noopener" data-doc-view data-doc-title="Выписка из реестра лицензий (стр. 2) · Перечень работ и ЭП">
-        <span class="footer__doc-thumb"><img src="docs/license-extract-2-sm.jpg" width="480" height="678" alt="Выписка из реестра лицензий от 09.11.2026, страница 2 — перечень видов стоматологической помощи, приказы и электронная подпись" loading="lazy" decoding="async"></span>
-        <span class="footer__doc-meta"><b>Выписка из реестра лицензий · стр. 2</b><span>Перечень работ, приказы и ЭП</span></span>
-      </a>
-      <a class="footer__doc" href="docs/license-notice.jpg" target="_blank" rel="noopener" data-doc-view data-doc-title="Уведомление о внесении изменений · Приказ № 34-11-01-1626-л от 09.11.2026">
-        <span class="footer__doc-thumb"><img src="docs/license-notice-sm.jpg" width="480" height="678" alt="Уведомление Минздрава Пермского края о внесении изменений в реестр лицензий — приказ № 34-11-01-1626-л от 09.11.2026" loading="lazy" decoding="async"></span>
-        <span class="footer__doc-meta"><b>Уведомление о внесении изменений</b><span>Приказ № 34-11-01-1626-л · 09.11.2026</span></span>
-      </a>
-    </div>
+    <details class="footer__license-wrap" id="licenseViewer">
+      <summary class="footer__license-btn">
+        <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+        <span data-i18n="foot.viewLicense">Просмотр лицензии</span>
+        <span class="footer__license-count" data-i18n="foot.licenseCount">3 документа</span>
+        <span class="footer__license-chev" aria-hidden="true"></span>
+      </summary>
+      <div class="footer__docs" aria-label="Копии документов лицензии">
+        <a class="footer__doc" href="docs/license-extract-1.jpg" target="_blank" rel="noopener" data-doc-view data-doc-title="Выписка из реестра лицензий (стр. 1) · № Л041-01167-59/00383596">
+          <span class="footer__doc-thumb"><img src="docs/license-extract-1-sm.jpg" width="480" height="678" alt="Выписка из реестра лицензий от 09.11.2026, страница 1 — реквизиты ООО «ЧЕСТНАЯ СТОМАТОЛОГИЯ» и номер Л041-01167-59/00383596" loading="lazy" decoding="async"></span>
+          <span class="footer__doc-meta"><b>Выписка из реестра лицензий · стр. 1</b><span>№ Л041-01167-59/00383596 · 09.11.2026</span></span>
+        </a>
+        <a class="footer__doc" href="docs/license-extract-2.jpg" target="_blank" rel="noopener" data-doc-view data-doc-title="Выписка из реестра лицензий (стр. 2) · Перечень работ и ЭП">
+          <span class="footer__doc-thumb"><img src="docs/license-extract-2-sm.jpg" width="480" height="678" alt="Выписка из реестра лицензий от 09.11.2026, страница 2 — перечень видов стоматологической помощи, приказы и электронная подпись" loading="lazy" decoding="async"></span>
+          <span class="footer__doc-meta"><b>Выписка из реестра лицензий · стр. 2</b><span>Перечень работ, приказы и ЭП</span></span>
+        </a>
+        <a class="footer__doc" href="docs/license-notice.jpg" target="_blank" rel="noopener" data-doc-view data-doc-title="Уведомление о внесении изменений · Приказ № 34-11-01-1626-л от 09.11.2026">
+          <span class="footer__doc-thumb"><img src="docs/license-notice-sm.jpg" width="480" height="678" alt="Уведомление Минздрава Пермского края о внесении изменений в реестр лицензий — приказ № 34-11-01-1626-л от 09.11.2026" loading="lazy" decoding="async"></span>
+          <span class="footer__doc-meta"><b>Уведомление о внесении изменений</b><span>Приказ № 34-11-01-1626-л · 09.11.2026</span></span>
+        </a>
+      </div>
+    </details>
     <p class="footer__legal-links">
       <a href="privacy.html" data-i18n="foot.privacy">Политика обработки персональных данных</a>
       <a href="consent.html" data-i18n="foot.consent">Согласие на обработку персональных данных</a>
@@ -1061,12 +1070,12 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
   </div>
 </div>
 
-<script src="i18n.js?v=20261216c"></script>
-<script src="db.js?v=20261216c"></script>
+<script src="i18n.js?v=20261218a"></script>
+<script src="db.js?v=20261218a"></script>
 <script src="auth.js?v=20260923m"></script>
 <script src="md.js?v=20260923m"></script>
 <script src="ux.js?v=20260926a"></script>
-<script src="app.js?v=20261216b"></script>
+<script src="app.js?v=20261218a"></script>
 <script src="water.js?v=20260926a" defer></script>
 <script src="effects.js?v=20261216b" defer></script>
 <script src="teeth-map.js?v=20260926a" defer></script>

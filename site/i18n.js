@@ -168,9 +168,11 @@ const I18N = {
   /* — новости/блог — */
   "news.tag":       { ru: "Новости и блог", en: "News & Blog", ar: "الأخبار والمدونة" },
   "news.title":     { ru: "Лента клиники", en: "Clinic feed", ar: "آخر أخبار العيادة" },
-  "news.sub":       { ru: "Врачи рассказывают о работе, а клиника — о новостях и акциях. Посты добавляются через админ-панель.", en: "Doctors share their work, the clinic shares news and offers. Posts are added via the admin panel.", ar: "يشارك الأطباء عملهم وتنشر العيادة الأخبار والعروض. تضاف المنشورات عبر لوحة الإدارة." },
+  "news.sub":       { ru: "Информационные материалы клиники и заметки врачей о профилактике, уходе за полостью рта и режиме работы.", en: "Clinic updates and doctors' notes on prevention, oral care, and working hours.", ar: "أخبار العيادة وملاحظات الأطباء حول الوقاية والعناية بالفم ومواعيد العمل." },
   "news.empty":     { ru: "Пока нет постов. Загляните позже!", en: "No posts yet. Check back soon!", ar: "لا منشورات بعد. عد قريباً!" },
   "news.vk":        { ru: "Мы ВКонтакте — 438 подписчиков", en: "We're on VK — 438 followers", ar: "نحن على VK — ٤٣٨ متابعاً" },
+  "news.legal":     { ru: "Материалы раздела носят информационно-просветительский характер, не являются рекламой или публичной офертой и не заменяют очную консультацию врача. Имеются противопоказания. Необходима консультация специалиста.", en: "Materials in this section are for educational and informational purposes only, do not constitute advertising or a public offer, and do not replace an in-person consultation. Contraindications exist. Specialist consultation is required.", ar: "المواد في هذا القسم لأغراض تثقيفية وإعلامية فقط، ولا تُعد إعلاناً أو عرضاً ملزماً ولا تغني عن الاستشارة الحضورية. توجد موانع استعمال. استشارة الأخصائي مطلوبة." },
+  "post.legal":     { ru: "Материал носит информационный характер и не заменяет очную консультацию врача. Имеются противопоказания. Необходима консультация специалиста.", en: "Informational material only; does not replace an in-person examination. Contraindications exist. Specialist consultation is required.", ar: "مادة إعلامية فقط ولا تغني عن الفحص الحضوري. توجد موانع استعمال. استشارة الأخصائي مطلوبة." },
 
   /* — отзывы — */
   "rev.tag":        { ru: "Отзывы", en: "Reviews", ar: "التقييمات" },
@@ -267,6 +269,8 @@ const I18N = {
   "pd.need":        { ru: "Отметьте согласие на обработку персональных данных — без него заявку отправить нельзя.", en: "Please tick the consent to personal data processing — the request cannot be sent without it.", ar: "يرجى تحديد الموافقة على معالجة البيانات الشخصية — لا يمكن إرسال الطلب بدونها." },
   "foot.privacy":   { ru: "Политика обработки персональных данных", en: "Privacy policy", ar: "سياسة معالجة البيانات الشخصية" },
   "foot.consent":   { ru: "Согласие на обработку персональных данных", en: "Consent to personal data processing", ar: "الموافقة على معالجة البيانات الشخصية" },
+  "foot.viewLicense":  { ru: "Просмотр лицензии", en: "View license documents", ar: "عرض مستندات الترخيص" },
+  "foot.licenseCount": { ru: "3 документа", en: "3 documents", ar: "٣ مستندات" },
   "tm.book":        { ru: "Записаться с этой сметой", en: "Book with this estimate", ar: "احجز بهذا التقدير" },
   "tm.reset":       { ru: "Сбросить", en: "Reset", ar: "إعادة تعيين" },
   "tm.note":        { ru: "Расчёт предварительный и не является публичной офертой. План и стоимость лечения определяет врач после очной консультации и осмотра.", en: "This is a preliminary estimate and not a public offer. The dentist determines the treatment plan and cost after an in-person examination.", ar: "هذا تقدير أولي وليس عرضاً ملزماً. يحدد الطبيب خطة العلاج والتكلفة بعد الفحص الحضوري." },

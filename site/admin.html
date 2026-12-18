@@ -22,7 +22,7 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
 <title>Админ-панель — Честная стоматология</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="fonts.css?v=20260926a">
-<link rel="stylesheet" href="styles.css?v=20261016e">
+<link rel="stylesheet" href="styles.css?v=20261218a">
 <link rel="stylesheet" href="admin.css?v=20261016e">
 <link rel="stylesheet" href="glass.css?v=20260923zd">
 <link rel="stylesheet" href="mobile-perf.css?v=20260926a">
@@ -356,7 +356,7 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
         <form class="adm-card adm__post-form" id="postForm">
           <div class="adm-card__head">
             <h2>Новый пост</h2>
-            <p>Выберите автора и расскажите пациентам о работе, новостях или акциях клиники.</p>
+            <p>Выберите автора и опубликуйте новость клиники или информационный материал для пациентов.</p>
           </div>
           <div class="adm__post-row">
             <label>Автор
@@ -370,11 +370,12 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
             </label>
           </div>
           <div class="adm__post-row">
-            <label>Тег<input name="tag" placeholder="Акция / Из практики / Профилактика" required></label>
+            <label>Тег<input name="tag" placeholder="Новости / Из практики / Профилактика" required></label>
             <label>Заголовок<input name="title" placeholder="О чём пост?" required></label>
           </div>
-          <label>Текст<textarea name="text" rows="6" placeholder="Расскажите пациентам..." required></textarea></label>
+          <label>Текст<textarea name="text" rows="6" placeholder="Информационный текст без рекламных обещаний..." required></textarea></label>
           <p class="adm__hint">Поддерживается Markdown: <code>**жирный**</code>, <code>*курсив*</code>, <code>- список</code>, <code>[ссылка](https://…)</code>, <code>### подзаголовок</code></p>
+          <p class="adm__hint"><b>38-ФЗ «О рекламе»:</b> пишите в информационно-просветительском стиле — без гарантий результата, обещаний «без боли», сравнений с другими клиниками и агрессивных рекламных призывов. Предупреждение о противопоказаниях добавляется к каждому посту автоматически.</p>
           <div class="adm-img">
             <span class="adm-img__pic" id="postImgPic" hidden></span>
             <div class="adm-doc__photo-ctl">
@@ -426,7 +427,7 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
   </div>
 </div>
 
-<script src="db.js?v=20261016e"></script>
+<script src="db.js?v=20261218a"></script>
 <script src="auth.js?v=20260923k"></script>
 <script src="md.js?v=20260923k"></script>
 <script src="admin-ux.js?v=20261016d"></script>
