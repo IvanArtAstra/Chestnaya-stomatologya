@@ -222,7 +222,7 @@ const I18N = {
   "form.t1":        { ru: "Утро (10–13)", en: "Morning (10–13)", ar: "صباحاً (١٠–١٣)" },
   "form.t2":        { ru: "День (13–17)", en: "Afternoon (13–17)", ar: "ظهراً (١٣–١٧)" },
   "form.t3":        { ru: "Вечер (17–20)", en: "Evening (17–20)", ar: "مساءً (١٧–٢٠)" },
-  "form.submit":    { ru: "Записаться", en: "Book", ar: "احجز" },
+  "form.submit":    { ru: "Записаться на приём", en: "Book an appointment", ar: "احجز موعداً" },
   "form.legal":     { ru: "Имеются противопоказания — необходима консультация специалиста.", en: "Contraindications exist — a specialist consultation is required.", ar: "توجد موانع استعمال — استشارة الأخصائي مطلوبة." },
   "form.ok":        { ru: "✓ Заявка отправлена! Мы скоро перезвоним.", en: "✓ Request sent! We'll call you back soon.", ar: "✓ تم إرسال الطلب! سنتصل بك قريباً." },
 
@@ -231,7 +231,7 @@ const I18N = {
   "modal.sub":      { ru: "Оставьте контакты — подберём удобное время.", en: "Leave your contacts — we'll find a convenient time.", ar: "اترك بياناتك — سنجد وقتاً مناسباً." },
   "modal.doctor":   { ru: "Запись к специалисту:", en: "Booking with:", ar: "حجز مع:" },
   "modal.service":  { ru: "Услуга:", en: "Service:", ar: "الخدمة:" },
-  "modal.submit":   { ru: "Отправить заявку", en: "Send request", ar: "أرسل الطلب" },
+  "modal.submit":   { ru: "Подтвердить запись", en: "Confirm booking", ar: "تأكيد الحجز" },
   "modal.legal":    { ru: "Имеются противопоказания — необходима консультация специалиста.", en: "Contraindications exist — a specialist consultation is required.", ar: "توجد موانع استعمال — استشارة الأخصائي مطلوبة." },
   "modal.ok":       { ru: "✓ Готово! Перезвоним в рабочее время.", en: "✓ Done! We'll call back during working hours.", ar: "✓ تم! سنتصل بك خلال ساعات العمل." },
 
@@ -263,7 +263,7 @@ const I18N = {
   "tm.count":       { ru: "Выбрано зубов:", en: "Teeth selected:", ar: "الأسنان المحددة:" },
   "tm.hint":        { ru: "Нажмите на зуб на схеме", en: "Tap a tooth on the chart", ar: "اضغط على سن في المخطط" },
   "tm.approx":      { ru: "Ориентировочно:", en: "Approximately:", ar: "تقريباً:" },
-  "tm.send":        { ru: "Отправить заявку", en: "Send request", ar: "إرسال الطلب" },
+  "tm.send":        { ru: "Отправить расчёт и записаться", en: "Send estimate & book", ar: "إرسال التقدير والحجز" },
   "tm.legal":       { ru: "Сумма ориентировочная — точную назовёт врач после осмотра.", en: "The amount is approximate — the exact one is set by the dentist after an examination.", ar: "المبلغ تقريبي — يحدده الطبيب بدقة بعد الفحص." },
   "pd.consent":     { ru: 'Я даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и ознакомлен(а) с <a href="privacy.html" target="_blank" rel="noopener">политикой их обработки</a>', en: 'I give my <a href="consent.html" target="_blank" rel="noopener">consent to personal data processing</a> and have read the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>', ar: 'أوافق على <a href="consent.html" target="_blank" rel="noopener">معالجة بياناتي الشخصية</a> واطلعت على <a href="privacy.html" target="_blank" rel="noopener">سياسة معالجتها</a>' },
   "pd.need":        { ru: "Отметьте согласие на обработку персональных данных — без него заявку отправить нельзя.", en: "Please tick the consent to personal data processing — the request cannot be sent without it.", ar: "يرجى تحديد الموافقة على معالجة البيانات الشخصية — لا يمكن إرسال الطلب بدونها." },
@@ -315,5 +315,5 @@ const PLACEHOLDERS = {
   "ph.name":  { ru: "Иван", en: "John", ar: "أحمد" },
   "ph.phone": { ru: "+7 ___ ___-__-__", en: "+7 ___ ___-__-__", ar: "+7 ___ ___-__-__" },
   "ph.svc":   { ru: "Например: профгигиена", en: "E.g.: hygiene", ar: "مثال: تنظيف" },
-  "ph.mname": { ru: "Ваше имя", en: "Your name", ar: "اسمك" }
+  "ph.mname":       { ru: "Иван", en: "Alex", ar: "أحمد" },
 };

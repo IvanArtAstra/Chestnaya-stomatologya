@@ -1,0 +1,855 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   FORM CRAFT — VAI High-Conversion Form & Control Standard (15 Rules)
+   Floating labels inside >=56px fields, 22px concentric geometry, in-flow
+   Enter/↓ choreography, sliding-pill segmented controls, left top-aligned
+   full-row checkboxes, 4-state Quart-Out buttons, elevation-only shadows,
+   actionable error shake, upfront password checklist, honest destructive
+   dialogs, Peak-End payoff, Light/Dark harmony & prefers-reduced-motion.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --fc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fc-quart-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --fc-radius-chip: 10px;
+  --fc-radius-field: 22px;
+  --fc-radius-cta: 22px;
+  --fc-radius-card: 28px;
+
+  /* Dark theme defaults */
+  --fc-surface: rgba(255, 255, 255, 0.06);
+  --fc-surface-hover: rgba(255, 255, 255, 0.085);
+  --fc-surface-focus: rgba(255, 255, 255, 0.1);
+  --fc-border: rgba(255, 255, 255, 0.16);
+  --fc-border-hover: rgba(255, 255, 255, 0.28);
+  --fc-border-focus: #8f80ff;
+  --fc-ring: rgba(122, 108, 240, 0.22);
+  --fc-label: rgba(235, 238, 252, 0.66);
+  --fc-label-focus: #c8c0ff;
+  --fc-hint: rgba(235, 238, 252, 0.44);
+  --fc-err: #ff8e8e;
+  --fc-err-bg: rgba(244, 63, 94, 0.12);
+  --fc-err-border: rgba(251, 113, 133, 0.55);
+  --fc-ok: #5eead4;
+  --fc-ok-bg: rgba(20, 184, 166, 0.12);
+  --fc-ok-border: rgba(45, 212, 191, 0.42);
+  --fc-seg-bg: rgba(255, 255, 255, 0.06);
+  --fc-seg-pill: rgba(122, 108, 240, 0.28);
+  --fc-seg-pill-border: rgba(168, 155, 255, 0.48);
+  --fc-next-bg: rgba(122, 108, 240, 0.2);
+  --fc-next-fg: #dcd6ff;
+}
+
+:root[data-theme="light"] {
+  --fc-surface: rgba(255, 255, 255, 0.9);
+  --fc-surface-hover: #ffffff;
+  --fc-surface-focus: #ffffff;
+  --fc-border: rgba(31, 32, 39, 0.13);
+  --fc-border-hover: rgba(66, 57, 184, 0.3);
+  --fc-border-focus: #4239b8;
+  --fc-ring: rgba(66, 57, 184, 0.14);
+  --fc-label: rgba(31, 32, 39, 0.58);
+  --fc-label-focus: #382ea6;
+  --fc-hint: rgba(31, 32, 39, 0.4);
+  --fc-err: #b42318;
+  --fc-err-bg: #fef3f2;
+  --fc-err-border: rgba(217, 45, 32, 0.45);
+  --fc-ok: #047857;
+  --fc-ok-bg: #ecfdf5;
+  --fc-ok-border: rgba(4, 120, 87, 0.34);
+  --fc-seg-bg: rgba(31, 32, 39, 0.045);
+  --fc-seg-pill: #ffffff;
+  --fc-seg-pill-border: rgba(66, 57, 184, 0.26);
+  --fc-next-bg: rgba(66, 57, 184, 0.1);
+  --fc-next-fg: #382ea6;
+}
+
+/* ── Rule 3 & 14: Concentric Card Geometry & Rhythm ── */
+.booking-form,
+.modal__card,
+.login__card {
+  border-radius: var(--fc-radius-card);
+  gap: 14px;
+}
+.modal__card form,
+.tm-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.modal__close {
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+}
+
+/* ── Rule 1, 2, 3, 4: Floating Labels Inside >= 56px Soft-Corner Fields ── */
+.fc-field-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.fc-field {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-height: 56px;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: var(--fc-radius-field);
+  border: 1.5px solid var(--fc-border);
+  background: var(--fc-surface);
+  box-shadow: none; /* Rule 14: elevation-only shadows */
+  transition:
+    border-color 200ms var(--fc-ease),
+    background-color 200ms ease,
+    box-shadow 220ms var(--fc-ease);
+}
+
+.fc-field:hover:not([data-disabled="true"]) {
+  border-color: var(--fc-border-hover);
+  background: var(--fc-surface-hover);
+}
+
+.fc-field[data-focused="true"] {
+  border-color: var(--fc-border-focus);
+  background: var(--fc-surface-focus);
+  box-shadow: 0 0 0 4px var(--fc-ring);
+}
+
+.fc-field[data-invalid="true"] {
+  border-color: var(--fc-err-border);
+  background: var(--fc-err-bg);
+}
+
+.fc-field[data-invalid="true"][data-focused="true"] {
+  box-shadow: 0 0 0 4px rgba(217, 45, 32, 0.16);
+}
+
+.fc-field--textarea {
+  min-height: 112px;
+}
+
+/* Control inside floating field — resets inherited flat input styles cleanly */
+.fc-field .fc-field__control {
+  width: 100%;
+  min-height: 53px;
+  padding: 23px 16px 8px;
+  border: 0 !important;
+  border-radius: calc(var(--fc-radius-field) - 2px) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+  outline: none !important;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.fc-field[data-has-action="true"] .fc-field__control {
+  padding-inline-end: 50px;
+}
+
+.fc-field--textarea .fc-field__control {
+  min-height: 109px;
+  padding-top: 27px;
+  padding-bottom: 12px;
+  resize: vertical;
+}
+
+.fc-field select.fc-field__control {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  appearance: auto !important;
+  -webkit-appearance: menulist !important;
+  padding: 22px 12px 6px 14px !important;
+  font-size: 0.94rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.fc-field .fc-field__control::placeholder {
+  color: var(--fc-hint);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.fc-field[data-focused="true"] .fc-field__control::placeholder {
+  opacity: 1;
+}
+
+.fc-field__label {
+  position: absolute;
+  inset-inline-start: 16px;
+  top: 50%;
+  transform: translate3d(0, -50%, 0);
+  transform-origin: left center;
+  max-width: calc(100% - 32px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--fc-label);
+  pointer-events: none;
+  transition:
+    transform 200ms var(--fc-ease),
+    color 180ms ease;
+}
+
+html[dir="rtl"] .fc-field__label {
+  transform-origin: right center;
+}
+
+.fc-field[data-floating="true"] .fc-field__label {
+  max-width: calc((100% - 56px) / 0.76);
+  transform: translate3d(0, -17px, 0) scale(0.76);
+}
+
+.fc-field[data-focused="true"] .fc-field__label {
+  color: var(--fc-label-focus);
+}
+
+.fc-field[data-invalid="true"] .fc-field__label {
+  color: var(--fc-err);
+}
+
+.fc-field--textarea .fc-field__label {
+  top: 26px;
+  transform: translate3d(0, -50%, 0);
+}
+
+.fc-field--textarea[data-floating="true"] .fc-field__label {
+  transform: translate3d(0, -16px, 0) scale(0.76);
+}
+
+/* Select chevron inside floating select */
+.fc-field__chev {
+  position: absolute;
+  inset-inline-end: 16px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--fc-label);
+  border-bottom: 2px solid var(--fc-label);
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
+  transition: transform 200ms var(--fc-ease), border-color 180ms ease;
+}
+.fc-field[data-focused="true"] .fc-field__chev {
+  border-color: var(--fc-label-focus);
+  transform: translateY(-35%) rotate(-135deg);
+}
+
+/* Rule 4: Inline circular Next (↓) quick-advance & password toggle */
+.fc-field__action {
+  position: absolute;
+  inset-inline-end: 7px;
+  top: 50%;
+  transform: translateY(-50%) scale(0.86);
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--fc-next-bg);
+  color: var(--fc-next-fg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 180ms var(--fc-ease),
+    transform 180ms var(--fc-ease),
+    background-color 150ms ease;
+}
+.fc-field__action::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+.fc-field__action svg {
+  width: 17px;
+  height: 17px;
+}
+.fc-field[data-focused="true"] .fc-field__action--next,
+.fc-field__action--eye {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%) scale(1);
+}
+.fc-field__action:hover {
+  background: rgba(66, 57, 184, 0.22);
+}
+.fc-field__action:active {
+  transform: translateY(-50%) scale(0.93);
+}
+.fc-field__action--eye {
+  background: transparent;
+  color: var(--fc-label);
+}
+.fc-field__action--eye:hover {
+  background: var(--fc-next-bg);
+  color: var(--fc-label-focus);
+}
+
+/* ── Rule 8: Sliding-Pill Segmented Control (2–4 mutually exclusive choices) ── */
+.fc-seg-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.fc-seg-group__label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--fc-label);
+  padding-inline-start: 4px;
+}
+.fc-seg {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  padding: 5px;
+  min-height: 54px;
+  border-radius: var(--fc-radius-field);
+  border: 1.5px solid var(--fc-border);
+  background: var(--fc-seg-bg);
+}
+.fc-seg__pill {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  border-radius: 16px;
+  background: var(--fc-seg-pill);
+  border: 1px solid var(--fc-seg-pill-border);
+  pointer-events: none;
+  transition: transform 240ms var(--fc-ease), width 240ms var(--fc-ease);
+}
+.fc-seg__btn {
+  position: relative;
+  z-index: 1;
+  min-height: 44px;
+  padding: 8px 6px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--fc-label);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+.fc-seg__btn:hover {
+  color: var(--ink);
+}
+.fc-seg__btn[aria-checked="true"] {
+  color: var(--ink);
+}
+:root[data-theme="light"] .fc-seg__btn[aria-checked="true"] {
+  color: #2f0d80;
+}
+
+/* ── Rule 9: Left, Top-Aligned Full-Row Checkbox ── */
+.booking-form .pd-consent,
+.modal__card .pd-consent,
+.tm-lead .pd-consent {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  padding: 11px 14px;
+  border-radius: 18px;
+  border: 1.5px solid var(--fc-border);
+  background: var(--fc-surface);
+  font-size: 0.81rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink-dim);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    border-color 180ms var(--fc-ease),
+    background-color 180ms ease;
+}
+.booking-form .pd-consent:hover,
+.modal__card .pd-consent:hover,
+.tm-lead .pd-consent:hover {
+  border-color: var(--fc-border-hover);
+  background: var(--fc-surface-hover);
+}
+.pd-consent:has(input:checked) {
+  border-color: rgba(66, 57, 184, 0.34);
+}
+.pd-consent[data-invalid="true"] {
+  border-color: var(--fc-err-border);
+  background: var(--fc-err-bg);
+}
+.pd-consent input[type="checkbox"] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  padding: 0;
+  accent-color: #4239b8;
+  cursor: pointer;
+}
+
+/* ── Rule 10, 11, 14: 4-State Tactile Buttons, Elevation-Only Shadows & Quart-Out Ripple ── */
+.btn,
+.fc-btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 140ms var(--fc-ease),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    filter 160ms ease,
+    opacity 160ms ease;
+}
+
+/* Flat form submit buttons inside cards: >= 54px, 22px radius, NO heavy drop-shadow (Rule 14) */
+.booking-form button[type="submit"],
+.modal__card button[type="submit"],
+.tm-lead button[type="submit"],
+.login__card button[type="submit"],
+.adm-card button[type="submit"] {
+  min-height: 54px;
+  border-radius: var(--fc-radius-cta);
+  box-shadow: none !important;
+}
+
+.booking-form .btn--primary:hover:not(:disabled),
+.modal__card .btn--primary:hover:not(:disabled),
+.tm-lead .btn--primary:hover:not(:disabled),
+.login__card .btn--primary:hover:not(:disabled),
+.adm-card .btn--primary:hover:not(:disabled) {
+  transform: none; /* Rule 11: never shift geometry under cursor */
+  filter: brightness(1.07);
+}
+
+.btn:active:not(:disabled),
+.fc-btn:active:not(:disabled) {
+  transform: scale(0.972);
+}
+
+.btn:disabled,
+.btn[aria-busy="true"],
+.fc-btn:disabled,
+.fc-btn[aria-busy="true"] {
+  opacity: 0.54;
+  cursor: not-allowed;
+  filter: none;
+  transform: none;
+}
+
+/* Inline spinner for Loading/Busy state (Rule 11) */
+.fc-spin {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  border: 2.2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: fc-spin 650ms linear infinite;
+  flex: none;
+}
+@keyframes fc-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Quart-Out pointer ripple (Rule 11 — NEVER linear) */
+.fc-btn__ripple {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  animation: fc-ripple 480ms var(--fc-quart-out) forwards;
+}
+:root[data-theme="light"] .btn--ghost .fc-btn__ripple {
+  background: rgba(66, 57, 184, 0.14);
+}
+@keyframes fc-ripple {
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ── Rule 12: Actionable Inline Errors, Damped Shake & Upfront Password Checklist ── */
+.fc-field__error {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: var(--fc-radius-chip);
+  background: var(--fc-err-bg);
+  color: var(--fc-err);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.fc-field__error[hidden] {
+  display: none;
+}
+
+@keyframes fc-field-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-6px, 0, 0); }
+  45% { transform: translate3d(5px, 0, 0); }
+  70% { transform: translate3d(-3px, 0, 0); }
+  88% { transform: translate3d(2px, 0, 0); }
+}
+.fc-field--shake {
+  animation: fc-field-shake 340ms var(--fc-ease);
+}
+
+.fc-checklist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  list-style: none;
+  margin: 2px 0 4px;
+  padding: 0;
+}
+.fc-checklist li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--fc-radius-chip);
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: var(--fc-surface);
+  border: 1px solid var(--fc-border);
+  color: var(--fc-label);
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+.fc-checklist li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.45;
+  flex: none;
+}
+.fc-checklist li[data-met="true"] {
+  color: var(--fc-ok);
+  background: var(--fc-ok-bg);
+  border-color: var(--fc-ok-border);
+}
+.fc-checklist li[data-met="true"]::before {
+  opacity: 1;
+}
+
+/* ── Rule 7 / Tabular numbers for live estimates ── */
+.tm-summary__count,
+.tm-summary__sum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Rule 15: Peak-End Submission Payoff ── */
+.fc-payoff {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: var(--fc-ok-bg);
+  border: 1.5px solid var(--fc-ok-border);
+  animation: fc-payoff-in 320ms var(--fc-ease);
+}
+.fc-payoff[hidden] {
+  display: none;
+}
+@keyframes fc-payoff-in {
+  from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.985); }
+}
+.fc-payoff__head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.fc-payoff__badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--fc-ok);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+:root:not([data-theme="light"]) .fc-payoff__badge {
+  color: #09201d;
+}
+.fc-payoff__badge svg {
+  width: 19px;
+  height: 19px;
+}
+.fc-payoff__title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.fc-payoff__summary {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-dim);
+}
+.fc-payoff__meta {
+  font-size: 0.78rem;
+  color: var(--fc-label);
+}
+.fc-payoff__reset {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 16px;
+  border: 1.5px solid var(--fc-ok-border);
+  background: transparent;
+  color: var(--fc-ok);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 140ms var(--fc-ease);
+}
+.fc-payoff__reset:hover {
+  background: rgba(4, 120, 87, 0.1);
+}
+.fc-payoff__reset:active {
+  transform: scale(0.97);
+}
+
+/* ── Rule 13: Honest Destructive Confirmation Dialog & Actionable Toast ── */
+.fc-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.fc-dialog[hidden] {
+  display: none;
+}
+.fc-dialog__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 10, 22, 0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: fadeIn 180ms ease;
+}
+.fc-dialog__card {
+  position: relative;
+  width: min(440px, 100%);
+  padding: 28px 26px 24px;
+  border-radius: var(--fc-radius-card);
+  background: #1b183a;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45); /* Floating overlay: shadow allowed */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: fc-payoff-in 220ms var(--fc-ease);
+}
+:root[data-theme="light"] .fc-dialog__card {
+  background: #ffffff;
+  border-color: rgba(31, 32, 39, 0.1);
+  box-shadow: 0 24px 70px rgba(20, 18, 52, 0.2);
+}
+.fc-dialog__title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.fc-dialog__body {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-dim);
+}
+.fc-dialog__note {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--fc-err-bg);
+  color: var(--fc-err);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.fc-dialog__acts {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+.fc-dialog__btn {
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: 18px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1.5px solid var(--fc-border);
+  background: transparent;
+  color: var(--ink);
+  transition: transform 140ms var(--fc-ease), background-color 160ms ease, filter 160ms ease;
+}
+.fc-dialog__btn:hover {
+  background: var(--fc-surface-hover);
+}
+.fc-dialog__btn:active {
+  transform: scale(0.97);
+}
+.fc-dialog__btn--danger {
+  border-color: transparent;
+  background: #d92d20;
+  color: #ffffff;
+}
+.fc-dialog__btn--danger:hover {
+  background: #b42318;
+}
+
+.fc-toast-stack {
+  position: fixed;
+  inset-inline-end: 20px;
+  bottom: 24px;
+  z-index: 230;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(380px, calc(100vw - 32px));
+}
+.fc-toast {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: #1b183a;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.36); /* Floating toast: shadow allowed */
+  font-size: 0.86rem;
+  line-height: 1.45;
+  animation: fc-payoff-in 240ms var(--fc-ease);
+}
+:root[data-theme="light"] .fc-toast {
+  background: #ffffff;
+  color: #1f2027;
+  border-color: rgba(31, 32, 39, 0.12);
+  box-shadow: 0 16px 42px rgba(20, 18, 52, 0.16);
+}
+.fc-toast--error {
+  border-inline-start: 4px solid #d92d20;
+}
+.fc-toast--ok {
+  border-inline-start: 4px solid #047857;
+}
+.fc-toast__close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  opacity: 0.65;
+  cursor: pointer;
+}
+.fc-toast__close:hover {
+  opacity: 1;
+}
+
+/* ── Admin card field refinements (Rule 2, 3, 14) ── */
+.adm-card {
+  border-radius: var(--fc-radius-card);
+}
+.adm-card .fc-field {
+  min-height: 56px;
+}
+
+/* Solid high-density modal card so underlying page text never bleeds through */
+.modal__card {
+  background: rgba(24, 22, 48, 0.97) !important;
+}
+:root[data-theme="light"] .modal__card {
+  background: rgba(255, 255, 255, 0.98) !important;
+}
+
+/* ── Rule 5: Mobile login thumb-zone ergonomics & 390px polish ── */
+@media (max-width: 560px) {
+  .login {
+    align-items: flex-end;
+    padding: 16px 14px 28px;
+  }
+  .fc-field__label {
+    font-size: 0.84rem;
+  }
+  .fc-seg__btn {
+    font-size: 0.74rem;
+    padding: 8px 3px;
+  }
+}
+
+/* ── Rule 15: Reduced Motion Guardrails ── */
+@media (prefers-reduced-motion: reduce) {
+  .fc-field,
+  .fc-field__label,
+  .fc-field__action,
+  .fc-field__chev,
+  .fc-seg__pill,
+  .fc-seg__btn,
+  .pd-consent,
+  .btn,
+  .fc-btn,
+  .fc-payoff,
+  .fc-dialog__card,
+  .fc-toast {
+    transition: none !important;
+    animation: none !important;
+  }
+  .fc-field--shake,
+  .fc-btn__ripple {
+    animation: none !important;
+    display: none;
+  }
+  .btn:active:not(:disabled),
+  .fc-btn:active:not(:disabled) {
+    transform: none !important;
+  }
+}

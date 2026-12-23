@@ -32,6 +32,7 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
 <link rel="stylesheet" href="styles.css?v=20261218a">
 <link rel="stylesheet" href="glass.css?v=20260923zd">
 <link rel="stylesheet" href="mobile-perf.css?v=20260926a">
+<link rel="stylesheet" href="form-craft.css?v=20261223d">
 </head>
 <body>
 
@@ -150,10 +151,10 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
     <h3>Онлайн-запись</h3>
     <p id="modalContext">Оставьте контакты — подберём удобное время.</p>
     <form id="modalBooking">
-      <label>Имя<input type="text" name="name" required placeholder="Ваше имя" autocomplete="name"></label>
+      <label>Имя<input type="text" name="name" required placeholder="Иван" autocomplete="name"></label>
       <label>Телефон<input type="tel" name="phone" required placeholder="+7 ___ ___-__-__" autocomplete="tel"></label>
       <label class="pd-consent"><input type="checkbox" name="pd_consent" required><span data-i18n-html="pd.consent">Я даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и ознакомлен(а) с <a href="privacy.html" target="_blank" rel="noopener">политикой их обработки</a></span></label>
-      <button type="submit" class="btn btn--primary btn--lg">Отправить заявку</button>
+      <button type="submit" class="btn btn--primary btn--lg">Подтвердить запись</button>
       <small>Имеются противопоказания — необходима консультация специалиста.</small>
       <div class="booking-form__ok" hidden>✓ Готово! Перезвоним в рабочее время.</div>
     </form>
@@ -163,6 +164,7 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
 <script src="db.js?v=20261218a"></script>
 <script src="md.js?v=20260923k"></script>
 <script src="ux.js?v=20260926a"></script>
-<script src="doctor.js?v=20261218a"></script>
+<script src="form-craft.js?v=20261223e"></script>
+<script src="doctor.js?v=20261223a"></script>
 </body>
 </html>

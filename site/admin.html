@@ -26,6 +26,7 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
 <link rel="stylesheet" href="admin.css?v=20261016e">
 <link rel="stylesheet" href="glass.css?v=20260923zd">
 <link rel="stylesheet" href="mobile-perf.css?v=20260926a">
+<link rel="stylesheet" href="form-craft.css?v=20261223d">
 </head>
 <body class="adm-body">
 
@@ -333,6 +334,11 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
           </label>
           <label>Логин<input name="login" required autocomplete="off" placeholder="например: ramdun"></label>
           <label>Пароль<input name="password" type="text" required minlength="6" placeholder="минимум 6 символов"></label>
+          <ul class="fc-checklist" id="accPassChecklist" aria-label="Требования к паролю">
+            <li data-rule="len">Минимум 6 символов</li>
+            <li data-rule="nospace">Без пробелов</li>
+            <li data-rule="mix">Буквы и цифры</li>
+          </ul>
           <div class="adm__actions">
             <button type="submit" class="btn btn--primary">Создать аккаунт</button>
             <span class="adm__saved" id="accSaved" hidden>✓ Аккаунт создан</span>
@@ -358,17 +364,15 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
             <h2>Новый пост</h2>
             <p>Выберите автора и опубликуйте новость клиники или информационный материал для пациентов.</p>
           </div>
-          <div class="adm__post-row">
-            <label>Автор
-              <select name="author" id="postAuthor"><!-- врачи подставляются из базы --></select>
-            </label>
-            <label>Рубрика
-              <select name="role">
-                <option>Новости клиники</option>
-                <option>Блог врача</option>
-              </select>
-            </label>
-          </div>
+          <label>Автор
+            <select name="author" id="postAuthor"><!-- врачи подставляются из базы --></select>
+          </label>
+          <label>Рубрика
+            <select name="role" data-fc-segmented>
+              <option>Новости клиники</option>
+              <option>Блог врача</option>
+            </select>
+          </label>
           <div class="adm__post-row">
             <label>Тег<input name="tag" placeholder="Новости / Из практики / Профилактика" required></label>
             <label>Заголовок<input name="title" placeholder="О чём пост?" required></label>
@@ -431,6 +435,7 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
 <script src="auth.js?v=20260923k"></script>
 <script src="md.js?v=20260923k"></script>
 <script src="admin-ux.js?v=20261016d"></script>
-<script src="admin.js?v=20261016f"></script>
+<script src="form-craft.js?v=20261223e"></script>
+<script src="admin.js?v=20261223a"></script>
 </body>
 </html>

@@ -47,12 +47,17 @@
     img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("bad image")); };
     img.src = url;
   });
+  const notify = (msg, tone = "error") =>
+    window.FormCraft ? FormCraft.toast(msg, { tone }) : alert(msg);
+  const askConfirm = (opts) =>
+    window.FormCraft ? FormCraft.confirm(opts) : Promise.resolve(confirm(opts.title + (opts.body ? "\n" + opts.body : "")));
+
   /* сохранить базу; если не влезло — откатить изменение и сказать об этом */
   const saveOrRollback = (rollback) => {
     try { ChestomDB.save(db); return true; }
     catch (err) {
       rollback();
-      alert("Не хватило места в хранилище браузера. Попробуйте изображение поменьше или удалите старые картинки в постах.");
+      notify("Не хватило места в хранилище браузера. Выберите изображение меньшего размера или удалите старые фото в постах.");
       return false;
     }
   };
@@ -255,26 +260,36 @@
       inp.value = "";                       /* чтобы то же фото можно было выбрать снова */
       if (!doc) return;
       const bad = imageError(file);
-      if (bad) { alert(bad); return; }
+      if (bad) { notify(bad); return; }
       try { savePhoto(doc, await toPortrait(file)); }
-      catch (err) { alert("Не получилось прочитать это изображение. Попробуйте другой файл."); }
+      catch (err) { notify("Не удалось прочитать это изображение. Выберите файл в формате JPG, PNG или WebP."); }
     });
-    $("#doctorsList").addEventListener("click", (e) => {
+    $("#doctorsList").addEventListener("click", async (e) => {
       const btn = e.target.closest("[data-photo-del]");
       if (!btn) return;
       const doc = db.doctors.find((d) => d.id === btn.dataset.photoDel);
       if (!doc) return;
-      if (!confirm(`Удалить фото врача «${doc.name}»?\nНа сайте вместо фото будут инициалы.`)) return;
+      const ok = await askConfirm({
+        title: `Удалить фото врача «${doc.name}»?`,
+        body: "На сайте вместо портрета будут показываться инициалы специалиста.",
+        confirmLabel: "Удалить фото"
+      });
+      if (!ok) return;
       savePhoto(doc, "");
     });
 
     /* удаление врача (только админ): чистим связанные посты/отзывы/аккаунты */
-    $("#doctorsList").addEventListener("click", (e) => {
+    $("#doctorsList").addEventListener("click", async (e) => {
       const btn = e.target.closest("[data-del-doc]");
       if (!btn) return;
       const doc = db.doctors.find((d) => d.id === btn.dataset.delDoc);
       if (!doc) return;
-      if (!confirm(`Удалить врача «${doc.name}»?\nЕго страница исчезнет с сайта, посты станут постами клиники, аккаунт (если есть) будет удалён.`)) return;
+      const ok = await askConfirm({
+        title: `Удалить врача «${doc.name}»?`,
+        body: "Страница специалиста исчезнет с сайта, его посты станут постами клиники, а аккаунт (если создан) будет удалён.",
+        confirmLabel: "Удалить врача"
+      });
+      if (!ok) return;
       db.doctors = db.doctors.filter((d) => d.id !== doc.id);
       db.news.forEach((n) => { if (n.authorId === doc.id) { n.authorId = null; n.author = "Честная стоматология"; } });
       db.reviews.forEach((r) => { if (r.doctorId === doc.id) r.doctorId = null; });
@@ -424,7 +439,7 @@
     servicesForm.addEventListener("submit", (e) => {
       e.preventDefault();
       syncServices();
-      if (db.services.items.some((x) => !x.title)) { alert("У каждой услуги должно быть название."); return; }
+      if (db.services.items.some((x) => !x.title)) { notify("Заполните название у каждой услуги перед сохранением."); return; }
       ChestomDB.save(db);
       renderSvcEditor();
       fillPrices();
@@ -440,7 +455,7 @@
       const fs = $(`.adm-svc[data-svc="${id}"]`);
       if (fs) { fs.scrollIntoView({ behavior: "smooth", block: "center" }); $('[data-sf="title"]', fs).select(); }
     });
-    $("#svcList").addEventListener("click", (e) => {
+    $("#svcList").addEventListener("click", async (e) => {
       const fs = e.target.closest(".adm-svc");
       if (!fs) return;
       const items = db.services.items;
@@ -456,23 +471,38 @@
         return;
       }
       if (e.target.closest("[data-svc-del]")) {
-        if (!confirm(`Удалить услугу «${items[idx].title}» с главной?\nСтраница услуги и цена в прайсе останутся.`)) return;
+        const ok = await askConfirm({
+          title: `Удалить услугу «${items[idx].title}» с главной?`,
+          body: "Карточка исчезнет с главной страницы; отдельная страница услуги и цена в прайсе останутся.",
+          confirmLabel: "Удалить с главной"
+        });
+        if (!ok) return;
         syncServices();
         items.splice(idx, 1);
         ChestomDB.save(db); renderSvcEditor();
         return;
       }
       if (e.target.closest("[data-svc-img-del]")) {
-        if (!confirm("Удалить картинку процедуры?")) return;
+        const ok = await askConfirm({
+          title: `Удалить картинку услуги «${items[idx].title}»?`,
+          body: "В карточке процедуры останется иконка без фотографии.",
+          confirmLabel: "Удалить картинку"
+        });
+        if (!ok) return;
         syncServices();
         const prev = items[idx].poster;
         items[idx].poster = "";
         if (saveOrRollback(() => { items[idx].poster = prev; })) renderSvcEditor();
       }
     });
-    servicesForm.addEventListener("click", (e) => {
+    servicesForm.addEventListener("click", async (e) => {
       if (!e.target.closest("[data-svc-band-del]")) return;
-      if (!confirm("Удалить большое фото раздела? На сайте полоса с фото пропадёт.")) return;
+      const ok = await askConfirm({
+        title: "Удалить большое фото раздела «Услуги»?",
+        body: "На главной странице пропадёт широкоформатная полоса с фотографией.",
+        confirmLabel: "Удалить фото"
+      });
+      if (!ok) return;
       syncServices();
       const b = db.services.band, prev = [b.image, b.imageSm];
       b.image = ""; b.imageSm = "";
@@ -487,13 +517,13 @@
       const fs = inp.closest(".adm-svc");
       inp.value = "";
       const bad = imageError(file);
-      if (bad) { alert(bad); return; }
+      if (bad) { notify(bad); return; }
       let data;
       try {
         data = bandInp
           ? await imageToJpeg(file, { w: 1600, h: 800, biasY: 0.4, quality: 0.82 })
           : await imageToJpeg(file, { w: 960, h: 540, quality: 0.82 });
-      } catch (err) { alert("Не получилось прочитать это изображение. Попробуйте другой файл."); return; }
+      } catch (err) { notify("Не удалось прочитать это изображение. Выберите файл JPG, PNG или WebP."); return; }
       syncServices();
       if (bandInp) {
         const b = db.services.band, prev = [b.image, b.imageSm, b.on];
@@ -627,7 +657,7 @@
       e.preventDefault();
       syncPromos();
       const empty = db.promos.items.find((p) => !p.title);
-      if (empty) { alert("У каждой акции должен быть заголовок."); return; }
+      if (empty) { notify("Заполните заголовок у каждой акции перед сохранением."); return; }
       ChestomDB.save(db);
       renderPromoEditor();
       flash("#promosSaved");
@@ -643,7 +673,7 @@
       const fs = $(`.adm-promo[data-promo="${id}"]`);
       if (fs) { fs.scrollIntoView({ behavior: "smooth", block: "center" }); $('[data-pf="title"]', fs).select(); }
     });
-    $("#promoList").addEventListener("click", (e) => {
+    $("#promoList").addEventListener("click", async (e) => {
       const fs = e.target.closest(".adm-promo");
       if (!fs) return;
       const items = db.promos.items;
@@ -660,7 +690,12 @@
         return;
       }
       if (e.target.closest("[data-promo-del]")) {
-        if (!confirm(`Удалить акцию «${items[idx].title}»?`)) return;
+        const ok = await askConfirm({
+          title: `Удалить акцию «${items[idx].title}»?`,
+          body: "Карточка спецпредложения будет убрана с сайта.",
+          confirmLabel: "Удалить акцию"
+        });
+        if (!ok) return;
         syncPromos();
         items.splice(idx, 1);
         ChestomDB.save(db);
@@ -668,7 +703,12 @@
         return;
       }
       if (e.target.closest("[data-promo-img-del]")) {
-        if (!confirm("Удалить фото акции?")) return;
+        const ok = await askConfirm({
+          title: `Удалить фото акции «${items[idx].title}»?`,
+          body: "Карточка акции останется на сайте без изображения.",
+          confirmLabel: "Удалить фото"
+        });
+        if (!ok) return;
         syncPromos();
         const prev = items[idx].image;
         items[idx].image = "";
@@ -682,10 +722,10 @@
       const file = inp.files[0];
       inp.value = "";
       const bad = imageError(file);
-      if (bad) { alert(bad); return; }
+      if (bad) { notify(bad); return; }
       let data;
       try { data = await imageToJpeg(file, { w: 800, h: 500, quality: 0.82 }); }
-      catch (err) { alert("Не получилось прочитать это изображение. Попробуйте другой файл."); return; }
+      catch (err) { notify("Не удалось прочитать это изображение. Выберите файл JPG, PNG или WebP."); return; }
       syncPromos();
       const p = db.promos.items.find((x) => x.id === fs.dataset.promo);
       if (!p) return;
@@ -846,7 +886,7 @@
       const password = String(f.get("password"));
       if (!doctorId) return;
       if (db.accounts.some((a) => a.login.toLowerCase() === loginName)) {
-        alert("Такой логин уже занят.");
+        notify(`Логин «${loginName}» уже занят — придумайте другой, например с фамилией.`);
         return;
       }
       const doc = db.doctors.find((d) => d.id === doctorId);
@@ -870,7 +910,11 @@
       const rst = e.target.closest("[data-reset-acc]");
       if (del) {
         const acc = db.accounts.find((a) => a.id === del.dataset.delAcc);
-        if (acc && confirm(`Удалить аккаунт «${acc.name}» (${acc.login})?`)) {
+        if (acc && await askConfirm({
+          title: `Удалить аккаунт «${acc.name}» (${acc.login})?`,
+          body: "Сотрудник больше не сможет войти в админ-панель под этим логином.",
+          confirmLabel: "Удалить аккаунт"
+        })) {
           db.accounts = db.accounts.filter((a) => a.id !== acc.id);
           ChestomDB.save(db);
           renderAccounts();
@@ -881,10 +925,10 @@
         const acc = db.accounts.find((a) => a.id === rst.dataset.resetAcc);
         if (!acc) return;
         const np = prompt(`Новый пароль для «${acc.name}» (минимум 6 символов):`);
-        if (!np || np.length < 6) { if (np !== null) alert("Слишком короткий пароль."); return; }
+        if (!np || np.length < 6) { if (np !== null) notify("Пароль слишком короткий — укажите минимум 6 символов."); return; }
         acc.pass = await ChestomAuth.sha256(np);
         ChestomDB.save(db);
-        alert("Пароль обновлён.");
+        notify(`Пароль для «${acc.name}» обновлён.`, "ok");
       }
     });
   }
@@ -927,8 +971,13 @@
       URL.revokeObjectURL(a.href);
     });
 
-    $("#pricesReset").addEventListener("click", () => {
-      if (!confirm("Вернуть исходные цены? Изменения будут потеряны.")) return;
+    $("#pricesReset").addEventListener("click", async () => {
+      const ok = await askConfirm({
+        title: "Вернуть исходные цены клиники?",
+        body: "Все внесённые вами правки в прайсе будут заменены исходными значениями.",
+        confirmLabel: "Сбросить цены"
+      });
+      if (!ok) return;
       db.prices = ChestomDB.deepCopy(ChestomDB.SEED.prices);
       ChestomDB.save(db);
       fillPrices();
@@ -978,9 +1027,9 @@
     e.target.value = "";
     if (!file) return;
     const bad = imageError(file);
-    if (bad) { alert(bad); return; }
+    if (bad) { notify(bad); return; }
     try { setPostImage(await imageToJpeg(file, { w: 1200, h: 1200, fit: "max", quality: 0.82 })); }
-    catch (err) { alert("Не получилось прочитать это изображение. Попробуйте другой файл."); }
+    catch (err) { notify("Не удалось прочитать это изображение. Выберите файл JPG, PNG или WebP."); }
   });
   $("#postImgDel").addEventListener("click", () => setPostImage(""));
 
@@ -1028,11 +1077,15 @@
   postForm.addEventListener("input", updatePreview);
   postForm.addEventListener("reset", () => setTimeout(updatePreview, 0));
 
-  $("#postList").addEventListener("click", (e) => {
+  $("#postList").addEventListener("click", async (e) => {
     const imgBtn = e.target.closest("[data-del-img]");
     if (imgBtn) {
       const post = db.news.find((n) => n.id === imgBtn.dataset.delImg);
-      if (!post || !confirm("Убрать изображение из поста? Текст останется.")) return;
+      if (!post || !await askConfirm({
+        title: `Убрать изображение из поста «${post.title}»?`,
+        body: "Текст публикации останется в ленте клиники.",
+        confirmLabel: "Убрать изображение"
+      })) return;
       delete post.image;
       ChestomDB.save(db);
       renderPosts();
@@ -1040,7 +1093,13 @@
     }
     const btn = e.target.closest("[data-del]");
     if (!btn) return;
-    if (!confirm("Удалить пост?")) return;
+    const post = db.news.find((n) => n.id === btn.dataset.del);
+    const ok = await askConfirm({
+      title: `Удалить пост «${post ? post.title : "без названия"}»?`,
+      body: "Публикация исчезнет из ленты новостей на сайте.",
+      confirmLabel: "Удалить навсегда"
+    });
+    if (!ok) return;
     db.news = db.news.filter((n) => n.id !== btn.dataset.del);
     ChestomDB.save(db);
     renderPosts();

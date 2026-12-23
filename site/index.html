@@ -83,6 +83,7 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
 <link rel="stylesheet" href="neu.css?v=20260926a">
 <link rel="stylesheet" href="chapters.css?v=20260923zc">
 <link rel="stylesheet" href="mobile-perf.css?v=20260926a">
+<link rel="stylesheet" href="form-craft.css?v=20261223d">
 </head>
 <body data-theme="deep">
 <a class="skip-link" href="#care">Перейти к содержанию</a>
@@ -840,14 +841,14 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
       <label><span data-i18n="form.phone">Телефон</span><input type="tel" name="phone" data-ph="ph.phone" placeholder="+7 ___ ___-__-__" autocomplete="tel" required></label>
       <label><span data-i18n="form.svc">Врач или услуга (необязательно)</span><input type="text" name="service" data-ph="ph.svc" placeholder="Например: профгигиена"></label>
       <label><span data-i18n="form.time">Удобное время</span>
-        <select name="time">
+        <select name="time" data-fc-segmented>
           <option data-i18n="form.t1">Утро (10–13)</option>
           <option data-i18n="form.t2">День (13–17)</option>
           <option data-i18n="form.t3">Вечер (17–20)</option>
         </select>
       </label>
       <label class="pd-consent"><input type="checkbox" name="pd_consent" required><span data-i18n-html="pd.consent">Я даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и ознакомлен(а) с <a href="privacy.html" target="_blank" rel="noopener">политикой их обработки</a></span></label>
-      <button type="submit" class="btn btn--primary btn--lg" data-i18n="form.submit">Записаться</button>
+      <button type="submit" class="btn btn--primary btn--lg" data-i18n="form.submit">Записаться на приём</button>
       <small data-i18n="form.legal">Имеются противопоказания — необходима консультация специалиста.</small>
       <div class="booking-form__ok" role="status" aria-live="polite" hidden data-i18n="form.ok">✓ Заявка отправлена! Мы скоро перезвоним.</div>
     </form>
@@ -1043,10 +1044,10 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
     <h3 data-i18n="modal.title">Онлайн-запись</h3>
     <p id="modalContext" data-i18n="modal.sub">Оставьте контакты — подберём удобное время.</p>
     <form id="modalBooking">
-      <label><span data-i18n="form.name">Имя</span><input type="text" name="name" required data-ph="ph.mname" placeholder="Ваше имя" autocomplete="name"></label>
+      <label><span data-i18n="form.name">Имя</span><input type="text" name="name" required data-ph="ph.mname" placeholder="Иван" autocomplete="name"></label>
       <label><span data-i18n="form.phone">Телефон</span><input type="tel" name="phone" required data-ph="ph.phone" placeholder="+7 ___ ___-__-__" autocomplete="tel"></label>
       <label class="pd-consent"><input type="checkbox" name="pd_consent" required><span data-i18n-html="pd.consent">Я даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и ознакомлен(а) с <a href="privacy.html" target="_blank" rel="noopener">политикой их обработки</a></span></label>
-      <button type="submit" class="btn btn--primary btn--lg" data-i18n="modal.submit">Отправить заявку</button>
+      <button type="submit" class="btn btn--primary btn--lg" data-i18n="modal.submit">Подтвердить запись</button>
       <small data-i18n="modal.legal">Имеются противопоказания — необходима консультация специалиста.</small>
       <div class="booking-form__ok" role="status" aria-live="polite" hidden data-i18n="modal.ok">✓ Готово! Перезвоним в рабочее время.</div>
     </form>
@@ -1070,19 +1071,20 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
   </div>
 </div>
 
-<script src="i18n.js?v=20261218a"></script>
+<script src="i18n.js?v=20261223b"></script>
 <script src="db.js?v=20261218a"></script>
 <script src="auth.js?v=20260923m"></script>
 <script src="md.js?v=20260923m"></script>
 <script src="ux.js?v=20260926a"></script>
-<script src="app.js?v=20261218a"></script>
+<script src="form-craft.js?v=20261223e"></script>
+<script src="app.js?v=20261223a"></script>
 <script src="water.js?v=20260926a" defer></script>
 <script src="effects.js?v=20261216b" defer></script>
-<script src="teeth-map.js?v=20260926a" defer></script>
+<script src="teeth-map.js?v=20261223a" defer></script>
 <script src="hero-seq.js?v=20261016d" defer></script>
 <script src="tour.js?v=20260923ze" defer></script>
 <script src="cards-fx.js?v=20260923u" defer></script>
-<script src="motion-fx.js?v=20261016d" defer></script>
+<script src="motion-fx.js?v=20261223b" defer></script>
 <script src="polish.js?v=20260923m" defer></script>
 <script src="svc-play.js?v=20260926a" defer></script>
 <script src="chapters.js?v=20260924f" defer></script>

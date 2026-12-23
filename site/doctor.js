@@ -110,9 +110,11 @@
   addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !modal.hidden) { modal.hidden = true; document.body.style.overflow = ""; }
   });
-  $("#modalBooking").addEventListener("submit", (e) => {
-    e.preventDefault();
-    $$("input, button", e.target).forEach((el) => (el.disabled = true));
-    $(".booking-form__ok", e.target).hidden = false;
-  });
+  if (!window.FormCraft) {
+    $("#modalBooking").addEventListener("submit", (e) => {
+      e.preventDefault();
+      $$("input, button", e.target).forEach((el) => (el.disabled = true));
+      $(".booking-form__ok", e.target).hidden = false;
+    });
+  }
 })();

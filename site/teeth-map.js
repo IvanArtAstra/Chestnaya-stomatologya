@@ -464,23 +464,25 @@
 
   /* Отправка — демо, как и у остальных форм сайта: на проде здесь
      будет запрос к российскому серверу клиники или МИС. */
-  leadForm.addEventListener("change", (e) => {
-    if (e.target.name === "pd_consent" && e.target.checked) leadForm.querySelector("#tmConsentErr").hidden = true;
-  });
-  leadForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = leadForm.elements.name;
-    const phone = leadForm.elements.phone;
-    if (!name.value.trim() || !phone.value.trim()) {
-      (name.value.trim() ? phone : name).focus();
-      return;
-    }
-    const consent = leadForm.elements.pd_consent;
-    leadForm.querySelector("#tmConsentErr").hidden = consent.checked;
-    if (!consent.checked) { consent.focus(); return; }
-    Array.from(leadForm.querySelectorAll("input, button")).forEach((el) => (el.disabled = true));
-    leadForm.querySelector(".tm-lead__ok").hidden = false;
-  });
+  if (!window.FormCraft) {
+    leadForm.addEventListener("change", (e) => {
+      if (e.target.name === "pd_consent" && e.target.checked) leadForm.querySelector("#tmConsentErr").hidden = true;
+    });
+    leadForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = leadForm.elements.name;
+      const phone = leadForm.elements.phone;
+      if (!name.value.trim() || !phone.value.trim()) {
+        (name.value.trim() ? phone : name).focus();
+        return;
+      }
+      const consent = leadForm.elements.pd_consent;
+      leadForm.querySelector("#tmConsentErr").hidden = consent.checked;
+      if (!consent.checked) { consent.focus(); return; }
+      Array.from(leadForm.querySelectorAll("input, button")).forEach((el) => (el.disabled = true));
+      leadForm.querySelector(".tm-lead__ok").hidden = false;
+    });
+  }
 
   render();
 

@@ -135,7 +135,7 @@ html.theme-wipe::view-transition-new(root) { animation: themeWipe 0.55s ease-out
     document.addEventListener("submit", (e) => {
       try {
         const form = e.target;
-        if (!form || (form.id !== "inlineBooking" && form.id !== "modalBooking")) return;
+        if (!form || form.dataset.fcEnhanced === "true" || (form.id !== "inlineBooking" && form.id !== "modalBooking")) return;
         const btn =
           (e.submitter && e.submitter.tagName === "BUTTON" ? e.submitter : null) ||
           form.querySelector('button[type="submit"], button:not([type])');

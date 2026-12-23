@@ -564,6 +564,7 @@
 
   /* ══════════ Формы (демо; на проде → российский сервер / МИС) ══════════ */
   const bindForm = (form) => {
+    if (!form || window.FormCraft) return;
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       $$("input, select, button", form).forEach((el) => (el.disabled = true));

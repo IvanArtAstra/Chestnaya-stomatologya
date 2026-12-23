@@ -21,11 +21,13 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="fonts.css?v=20260926a">
-<link rel="stylesheet" href="styles.css?v=20261016e">
+<link rel="stylesheet" href="styles.css?v=20261218a">
 <link rel="stylesheet" href="glass.css?v=20260923zd">
 <link rel="stylesheet" href="mobile-perf.css?v=20260926a">
+<link rel="stylesheet" href="form-craft.css?v=20261223d">
 <style>
   .login {
+    width: 100%; margin: 0 auto;
     min-height: 100svh; display: flex; align-items: center; justify-content: center;
     padding: 24px; position: relative; overflow: hidden;
   }
@@ -78,25 +80,25 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
 <body>
 <main class="login">
   <div class="login__glow" aria-hidden="true"></div>
-  <form class="login__card" id="loginForm">
+  <form class="login__card" id="loginForm" novalidate>
     <span class="login__logo">
       <img src="logo.png" alt="" width="36" height="29">
       <!-- текст одним блоком: иначе flex разносит «Ч», «е» и «стная» с отступами -->
       <span>Ч<em class="logo-e">е</em>стная <b>стоматология</b></span>
     </span>
     <h1>Вход для сотрудников</h1>
-    <p>Администратор управляет всем сайтом; врачи — своей страницей и блогом.</p>
-    <div class="login__err" id="loginErr" hidden></div>
-    <label>Логин<input name="login" autocomplete="username" required autofocus></label>
-    <label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
-    <button type="submit" class="btn btn--primary btn--lg">Войти</button>
+    <div class="login__err" id="loginErr" role="alert" hidden></div>
+    <label>Логин<input name="login" autocomplete="username" placeholder="Логин сотрудника" required autofocus></label>
+    <label>Пароль<input name="password" type="password" autocomplete="current-password" placeholder="Ваш пароль" required></label>
+    <button type="submit" class="btn btn--primary btn--lg" id="loginBtn">Войти в панель</button>
     <p class="login__hint">Демо-доступ администратора: <code>admin</code> / <code>chestom2026</code>. Аккаунты врачей создаёт администратор в панели.</p>
-    <p class="login__back"><a href="index.html">← Вернуться на сайт</a></p>
+    <p class="login__back"><a href="index.html">← Вернуться на сайт</a> · <a href="privacy.html">Политика ПДн</a></p>
   </form>
 </main>
 
-<script src="db.js?v=20261016e"></script>
+<script src="db.js?v=20261218a"></script>
 <script src="auth.js?v=20260923k"></script>
+<script src="form-craft.js?v=20261223e"></script>
 <script>
 (() => {
   "use strict";
@@ -104,17 +106,38 @@ addEventListener("pagereveal",function(e){q(e.viewTransition);});addEventListene
   if (ChestomAuth.current()) { location.replace("admin.html"); return; }
   const form = document.getElementById("loginForm");
   const err = document.getElementById("loginErr");
+  const btn = document.getElementById("loginBtn");
+  const origHtml = btn.innerHTML;
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     err.hidden = true;
-    const f = new FormData(form);
-    const res = await ChestomAuth.login(f.get("login"), f.get("password"));
+    const loginEl = form.elements.login;
+    const passEl = form.elements.password;
+    const loginVal = String(loginEl.value || "").trim();
+    const passVal = String(passEl.value || "");
+    if (!loginVal) {
+      window.FormCraft?.setFieldError(loginEl, "Введите логин сотрудника, чтобы войти.");
+      loginEl.focus();
+      return;
+    }
+    if (!passVal) {
+      window.FormCraft?.setFieldError(passEl, "Введите пароль от аккаунта.");
+      passEl.focus();
+      return;
+    }
+    btn.disabled = true;
+    btn.setAttribute("aria-busy", "true");
+    btn.innerHTML = '<span class="fc-spin" aria-hidden="true"></span><span>Проверяем…</span>';
+    const res = await ChestomAuth.login(loginVal, passVal);
     if (res.ok) { location.replace("admin.html"); return; }
-    err.textContent = res.error;
+    btn.disabled = false;
+    btn.removeAttribute("aria-busy");
+    btn.innerHTML = origHtml;
+    err.textContent = "Неверный логин или пароль. Проверьте раскладку клавиатуры или уточните доступ у администратора.";
     err.hidden = false;
-    form.classList.remove("is-shake");
-    void form.offsetWidth;
-    form.classList.add("is-shake");
+    window.FormCraft?.triggerShake(form);
+    passEl.select();
+    passEl.focus();
   });
 })();
 </script>
